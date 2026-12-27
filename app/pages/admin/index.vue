@@ -238,7 +238,7 @@
           <div v-for="tier in supervisionTiers" :key="tier.id" class="premium-card !p-5 space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-black text-base">{{ tier.name[locale] }}</span>
-              <span class="text-xl font-black text-brand-orange">{{ tier.percentage }}%</span>
+              <span class="text-xs font-bold text-brand-orange">{{ locale === 'ar' ? 'مبلغ ثابت بعد المعاينة' : 'Fixed after inspection' }}</span>
             </div>
             <div class="text-xs text-slate-500">
               {{ locale === 'ar' ? 'متوسط تقدير المتر للحاسبة:' : 'Est. Cost/m²:' }} <strong>{{ tier.pricePerSqm.toLocaleString() }} {{ $t('common.egp') }}</strong>

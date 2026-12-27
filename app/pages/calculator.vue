@@ -70,8 +70,8 @@
                   <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ pkg.desc[locale] }}</div>
                 </div>
                 <div class="text-end shrink-0">
-                  <div class="text-xl font-black text-brand-orange">{{ pkg.percentage }}%</div>
-                  <div class="text-[11px] text-slate-400">{{ locale === 'ar' ? 'نسبة الإشراف' : 'Supervision' }}</div>
+                  <div class="text-xs font-black text-brand-orange">{{ locale === 'ar' ? 'يُحدد بعد المعاينة' : 'After Inspection' }}</div>
+                  <div class="text-[11px] text-slate-400">{{ locale === 'ar' ? 'مبلغ ثابت' : 'Fixed Fee' }}</div>
                 </div>
               </button>
             </div>
@@ -95,22 +95,22 @@
         <div class="lg:col-span-5 premium-card !bg-brand-charcoal text-white space-y-6 sticky top-24" data-aos="fade-up" data-aos-delay="100">
           <div>
             <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">
-              {{ locale === 'ar' ? 'التقدير الشامل (التنفيذ + الإشراف)' : 'Estimated Total (Execution + Supervision)' }}
+              {{ locale === 'ar' ? 'التقدير الاسترشادي للخامات والمصنعيات' : 'Est. Materials & Labor Cost' }}
             </span>
             <div class="text-4xl font-black text-white mt-2">
-              {{ totalCost.toLocaleString() }}
+              {{ executionCost.toLocaleString() }}
               <span class="text-lg text-brand-orange font-bold">{{ $t('common.egp') }}</span>
             </div>
           </div>
 
           <div class="space-y-3 py-4 border-y border-white/10 text-sm">
             <div class="flex items-center justify-between">
-              <span class="text-slate-400">{{ locale === 'ar' ? 'تقدير الخامات والمصنعيات' : 'Est. Materials & Labor' }}</span>
-              <span class="font-bold">{{ executionCost.toLocaleString() }} {{ $t('common.egp') }}</span>
+              <span class="text-slate-400">{{ locale === 'ar' ? 'نظام الإشراف المختار' : 'Supervision Model' }}</span>
+              <span class="font-bold">{{ currentPkg.name[locale] }}</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-slate-400">{{ locale === 'ar' ? `نسبة الإشراف الهندسي (${currentPkg.percentage}%)` : `Supervision Fee (${currentPkg.percentage}%)` }}</span>
-              <span class="font-bold text-brand-orange">{{ supervisionFee.toLocaleString() }} {{ $t('common.egp') }}</span>
+              <span class="text-slate-400">{{ locale === 'ar' ? 'أتعاب الإشراف الهندسي' : 'Supervision Fee' }}</span>
+              <span class="font-bold text-brand-orange">{{ locale === 'ar' ? 'مبلغ ثابت يُحدد بعد المعاينة' : 'Fixed fee after inspection' }}</span>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-white/10">
               <span class="text-slate-400">{{ $t('common.duration') }}</span>

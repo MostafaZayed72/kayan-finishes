@@ -157,9 +157,8 @@
               </span>
               <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">{{ pkg.name[locale] }}</h3>
               <div class="flex items-baseline gap-2 mb-3">
-                <span class="text-4xl font-black text-brand-orange">{{ pkg.percentage }}%</span>
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  {{ locale === 'ar' ? 'نسبة الإشراف من التكلفة الفعلية' : 'Supervision Fee of Actual Cost' }}
+                <span class="text-lg sm:text-xl font-black text-brand-orange">
+                  {{ locale === 'ar' ? 'أتعاب ثابتة تُحدد بعد المعاينة' : 'Fixed Fee Determined After Inspection' }}
                 </span>
               </div>
               <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">{{ pkg.desc[locale] }}</p>
@@ -174,12 +173,13 @@
               </ul>
             </div>
 
-            <NuxtLink
-              :to="localePath(`/calculator?pkg=${pkg.id}`)"
+            <button
+              type="button"
+              @click="openBooking(pkg.name[locale])"
               :class="pkg.popular ? 'btn-primary w-full' : 'btn-outline w-full'"
             >
               {{ $t('sections.openCalculator') }}
-            </NuxtLink>
+            </button>
           </div>
         </div>
       </div>
