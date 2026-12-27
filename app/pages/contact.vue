@@ -72,10 +72,10 @@
             <h3 class="text-lg font-black text-slate-900 dark:text-white">{{ $t('footer.contactTitle') }}</h3>
             <p class="text-sm text-slate-600 dark:text-slate-400">{{ $t('footer.address') }}</p>
             <div class="flex flex-wrap gap-3 pt-2">
-              <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer" class="btn-primary !bg-emerald-600 hover:!bg-emerald-700 !py-2.5 !px-5 text-sm">
+              <a href="https://wa.me/201011191127" target="_blank" rel="noopener noreferrer" class="btn-primary !bg-emerald-600 hover:!bg-emerald-700 !py-2.5 !px-5 text-sm">
                 {{ $t('common.whatsapp') }}
               </a>
-              <a href="tel:+201000000000" class="btn-outline !py-2.5 !px-5 text-sm">
+              <a href="tel:+201011191127" class="btn-outline !py-2.5 !px-5 text-sm">
                 {{ $t('common.callUs') }}
               </a>
               <a
