@@ -9,6 +9,20 @@
         <p class="text-slate-600 dark:text-slate-400">{{ $t('sections.projectsSubtitle') }}</p>
       </div>
 
+      <!-- Status Tabs: Completed vs Ongoing -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button
+          v-for="st in statusFilters"
+          :key="st.id"
+          type="button"
+          @click="selectedStatus = st.id"
+          class="px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all border"
+          :class="selectedStatus === st.id ? 'bg-slate-900 dark:bg-white text-white dark:text-brand-black border-slate-900 dark:border-white shadow-md' : 'bg-white dark:bg-brand-charcoal border-slate-200 dark:border-white/10 hover:border-brand-orange'"
+        >
+          {{ st.label[locale] }}
+        </button>
+      </div>
+
       <!-- Instant Search & Category Filters -->
       <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-10">
         <div class="flex flex-wrap gap-2">
@@ -44,6 +58,12 @@
             <img :src="proj.coverImage" :alt="proj.title[locale]" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
             <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-xs font-bold bg-black/70 text-white backdrop-blur-md">
               {{ proj.categoryLabel[locale] }}
+            </span>
+            <span
+              class="absolute top-3 end-3 px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md"
+              :class="proj.status === 'ongoing' ? 'bg-brand-orange text-white' : 'bg-emerald-600/90 text-white'"
+            >
+              {{ proj.status === 'ongoing' ? (locale === 'ar' ? 'مشروع قائم' : 'Ongoing') : (locale === 'ar' ? 'مكتمل' : 'Completed') }}
             </span>
           </div>
           <div class="p-6">
@@ -104,8 +124,15 @@ const { locale } = useI18n()
 const localePath = useLocalePath()
 const { projects: projectsData } = useKayanData()
 
+const selectedStatus = ref<'all' | 'completed' | 'ongoing'>('all')
 const selectedCategory = ref<'all' | 'apartment' | 'villa' | 'commercial'>('all')
 const searchQuery = ref('')
+
+const statusFilters = [
+  { id: 'all' as const, label: { ar: 'كل المشاريع', en: 'All Projects' } },
+  { id: 'completed' as const, label: { ar: 'المشاريع المكتملة', en: 'Completed Projects' } },
+  { id: 'ongoing' as const, label: { ar: 'المشاريع القائمة', en: 'Ongoing Projects' } },
+]
 
 const categories = [
   { id: 'all' as const, label: { ar: 'الكل', en: 'All' } },
@@ -116,13 +143,15 @@ const categories = [
 
 const filteredProjects = computed(() => {
   return projectsData.value.filter((p) => {
+    const pStatus = p.status || 'completed'
+    const matchesStatus = selectedStatus.value === 'all' || pStatus === selectedStatus.value
     const matchesCat = selectedCategory.value === 'all' || p.category === selectedCategory.value
     const q = searchQuery.value.trim().toLowerCase()
     const matchesQuery =
       !q ||
       p.title[locale.value].toLowerCase().includes(q) ||
       p.location[locale.value].toLowerCase().includes(q)
-    return matchesCat && matchesQuery
+    return matchesStatus && matchesCat && matchesQuery
   })
 })
 </script>

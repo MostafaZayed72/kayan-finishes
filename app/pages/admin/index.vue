@@ -533,7 +533,7 @@ const openServiceForm = (item?: any) => {
         fullDesc: { ar: '', en: '' },
         image: '',
         duration: { ar: '60 - 90 يوم', en: '60 - 90 Days' },
-        warranty: { ar: 'ضمان 10 سنوات', en: '10-Year Warranty' },
+        warranty: { ar: 'ضمان سنتين', en: '2-Year Warranty' },
         deliverables: { ar: [], en: [] },
       }
   editorType.value = 'services'

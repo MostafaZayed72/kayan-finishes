@@ -12,8 +12,8 @@
         <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
           {{
             locale === 'ar'
-              ? 'تأسست شركة كيان للإنشاءات والتشطيبات لتقديم نموذج مختلف في سوق التشطيبات المصري: شفافية كاملة في التكلفة، إشراف هندسي يومي، وخامات معتمدة بضمان حقيقي يصل إلى 10 سنوات.'
-              : 'Kayan Construction & Finishes was founded to set a new standard in Egypt: transparent pricing, daily engineering supervision, and certified materials backed by a 10-year warranty.'
+              ? 'تأسست شركة كيان للإنشاءات والتشطيبات لتقديم نموذج مختلف في سوق التشطيبات المصري: شفافية كاملة في التكلفة، إشراف هندسي يومي، وخامات معتمدة بضمان هندسي لمدة سنتين.'
+              : 'Kayan Construction & Finishes was founded to set a new standard in Egypt: transparent pricing, daily engineering supervision, and certified materials backed by a 2-year engineering warranty.'
           }}
         </p>
       </div>
@@ -63,8 +63,8 @@ const { locale } = useI18n()
 const { openBooking } = useBookingModal()
 
 const stats = [
-  { value: 180, suffix: '+', label: { ar: 'وحدة سكنية وتجارية مُسلّمة', en: 'Delivered Units' } },
-  { value: 10, suffix: '', label: { ar: 'سنوات ضمان هندسي شامل', en: 'Years Full Warranty' } },
+  { value: 25, suffix: '', label: { ar: 'مشروع مُسلّم', en: 'Delivered Projects' } },
+  { value: 2, suffix: '', label: { ar: 'سنوات ضمان هندسي', en: 'Years Engineering Warranty' } },
   { value: 25, suffix: '+', label: { ar: 'مهندس ومشرف تنفيذ', en: 'Engineers & Supervisors' } },
   { value: 100, suffix: '%', label: { ar: 'التزام بالمواصفات والجدول', en: 'Schedule Commitment' } },
 ]
@@ -84,7 +84,7 @@ const stepsList = [
   },
   {
     title: { ar: 'الاستلام النهائي والضمان', en: 'Handover & Warranty' },
-    desc: { ar: 'فحص هندسي شامل لكل بند وتسليم شهادة ضمان لمدة 10 سنوات.', en: 'Final quality checklist and 10-year warranty certificate.' }
+    desc: { ar: 'فحص هندسي شامل لكل بند وتسليم شهادة ضمان هندسي لمدة سنتين.', en: 'Final quality checklist and 2-year warranty certificate.' }
   },
 ]
 </script>

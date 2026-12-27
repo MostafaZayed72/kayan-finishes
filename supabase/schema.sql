@@ -22,6 +22,7 @@ create table if not exists kayan_services (
 
 create table if not exists kayan_projects (
   slug text primary key,
+  status text not null default 'completed',
   category text not null default 'apartment',
   category_label_ar text not null default '',
   category_label_en text not null default '',

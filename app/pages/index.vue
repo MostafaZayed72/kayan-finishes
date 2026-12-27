@@ -109,6 +109,12 @@
               <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-xs font-bold bg-black/70 text-white backdrop-blur-md">
                 {{ proj.categoryLabel[locale] }}
               </span>
+              <span
+                class="absolute top-3 end-3 px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md"
+                :class="proj.status === 'ongoing' ? 'bg-brand-orange text-white' : 'bg-emerald-600/90 text-white'"
+              >
+                {{ proj.status === 'ongoing' ? (locale === 'ar' ? 'مشروع قائم' : 'Ongoing') : (locale === 'ar' ? 'مكتمل' : 'Completed') }}
+              </span>
             </div>
             <div class="p-6">
               <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-orange transition-colors mb-1">

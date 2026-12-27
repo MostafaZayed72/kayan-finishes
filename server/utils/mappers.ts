@@ -43,8 +43,13 @@ export function mapServiceToDb(item: ServiceItem, sortOrder = 0) {
 }
 
 export function mapProjectFromDb(row: any): ProjectItem {
+  const inferredOngoing =
+    row.status === 'ongoing' ||
+    String(row.slug || '').includes('ongoing') ||
+    String(row.title_ar || '').includes('قائم')
   return {
     slug: row.slug,
+    status: inferredOngoing ? 'ongoing' : 'completed',
     category: row.category || 'apartment',
     categoryLabel: { ar: row.category_label_ar || '', en: row.category_label_en || '' },
     title: { ar: row.title_ar, en: row.title_en },

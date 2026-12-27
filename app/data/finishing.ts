@@ -28,6 +28,7 @@ export interface FinishingPackage {
 
 export interface ProjectItem {
   slug: string
+  status?: 'completed' | 'ongoing'
   category: 'apartment' | 'villa' | 'commercial'
   categoryLabel: BilingualText
   title: BilingualText
@@ -86,12 +87,12 @@ export const servicesData: ServiceItem[] = [
       en: 'Transforming raw brick apartments into modern turnkey homes with daily engineering supervision.'
     },
     fullDesc: {
-      ar: 'نقدم خدمة تشطيب متكاملة للشقق والدوبلكس تبدأ من المعاينة الهندسية والرسومات التنفيذية ثلاثية الأبعاد، مروراً بأعمال التأسيس (السباكة والكهرباء والتكييفات والعزل) وحتى التسليم النهائي على المفتاح بضمان 10 سنوات.',
-      en: 'We deliver complete turnkey finishing for apartments and duplexes, starting from site inspection and 3D executive drawings, through MEP rough-ins and waterproofing, to final handover backed by a 10-year warranty.'
+      ar: 'نقدم خدمة تشطيب متكاملة للشقق والدوبلكس تبدأ من المعاينة الهندسية والرسومات التنفيذية ثلاثية الأبعاد، مروراً بأعمال التأسيس (السباكة والكهرباء والتكييفات والعزل) وحتى التسليم النهائي على المفتاح بضمان هندسي لمدة سنتين.',
+      en: 'We deliver complete turnkey finishing for apartments and duplexes, starting from site inspection and 3D executive drawings, through MEP rough-ins and waterproofing, to final handover backed by a 2-year engineering warranty.'
     },
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
     duration: { ar: '60 – 90 يوم', en: '60 – 90 Days' },
-    warranty: { ar: 'ضمان 10 سنوات', en: '10-Year Warranty' },
+    warranty: { ar: 'ضمان سنتين', en: '2-Year Warranty' },
     deliverables: {
       ar: [
         'رفع مساحي وتصميم 3D كامل قبل التنفيذ',
@@ -121,7 +122,7 @@ export const servicesData: ServiceItem[] = [
     },
     image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
     duration: { ar: '120 – 180 يوم', en: '120 – 180 Days' },
-    warranty: { ar: 'ضمان 10 سنوات', en: '10-Year Warranty' },
+    warranty: { ar: 'ضمان سنتين', en: '2-Year Warranty' },
     deliverables: {
       ar: [
         'تصميم وتنفيذ الواجهات الخارجية واللاندسكيب',
@@ -243,14 +244,14 @@ export const packagesData: FinishingPackage[] = [
         'إدارة يومية كاملة للصنايعية والمقاولين بالموقع',
         'شراء الخامات بخصومات الشركات وتقديم فواتير أصلية',
         'تقارير مالية ومصورة أسبوعية بشفافية 100%',
-        'ضمان هندسي شامل لمدة 10 سنوات على التأسيس'
+        'ضمان هندسي شامل لمدة سنتين على التأسيس'
       ],
       en: [
         'Full 3D interior design and executive shop drawings',
         'Daily site management of all trades and contractors',
         'Factory-direct material procurement with original receipts',
         'Weekly transparent financial & photo progress reports',
-        'Comprehensive 10-year warranty on MEP & structural work'
+        'Comprehensive 2-year engineering warranty on MEP & structural work'
       ]
     }
   },
@@ -284,173 +285,343 @@ export const packagesData: FinishingPackage[] = [
 
 export const projectsData: ProjectItem[] = [
   {
-    slug: 'mivida-modern-villa',
-    category: 'villa',
-    categoryLabel: { ar: 'فيلا مستقلة', en: 'Standalone Villa' },
-    title: { ar: 'فيلا مودرن — كمبوند ميفيدا', en: 'Modern Villa — Mivida Compound' },
-    location: { ar: 'التجمع الخامس، القاهرة الجديدة', en: 'Fifth Settlement, New Cairo' },
-    locationSlug: 'new-cairo',
-    area: 420,
-    durationDays: 145,
-    packageName: { ar: 'الباقة الملكية', en: 'Royal Smart Turnkey' },
-    style: { ar: 'مودرن دافئ', en: 'Warm Modern' },
-    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80'
-    ],
-    summary: {
-      ar: 'تشطيب متكامل لفيلا بمساحة 420 م² مع أنظمة منزل ذكي، رخام كرارة، وتكييف مركزي كونسيلد في وقت قياسي.',
-      en: 'Complete turnkey finishing for a 420 m² villa featuring smart home automation, Carrara marble, and concealed HVAC.'
-    },
-    highlights: {
-      ar: ['نظام إضاءة ذكي بالكامل', 'واجهات زجاجية عازلة للحرارة والصوت', 'مطبخ مفتوح بجزيرة رخام طبيعي'],
-      en: ['Full smart lighting & climate control', 'Thermal & acoustic double-glazed facades', 'Open kitchen with natural marble island']
-    },
-    coords: { x: 68, y: 45 }
-  },
-  {
-    slug: 'zayed-duplex-luxury',
+    slug: 'maadi-view-apartment',
+    status: 'completed',
     category: 'apartment',
-    categoryLabel: { ar: 'دوبلكس', en: 'Duplex' },
-    title: { ar: 'دوبلكس بحديقة — الشيخ زايد', en: 'Garden Duplex — El Sheikh Zayed' },
-    location: { ar: 'الشيخ زايد، الجيزة', en: 'El Sheikh Zayed, Giza' },
-    locationSlug: 'sheikh-zayed',
-    area: 265,
-    durationDays: 85,
-    packageName: { ar: 'الباقة الفاخرة', en: 'Signature Luxury' },
-    style: { ar: 'نيوكلاسيك عصري', en: 'Modern Neoclassic' },
+    categoryLabel: { ar: 'شقة سكنية', en: 'Apartment' },
+    title: { ar: 'شقة في كومبوند المعادي ڤيو', en: 'Apartment — Maadi View Compound' },
+    location: { ar: 'المعادي ڤيو، القاهرة', en: 'Maadi View, Cairo' },
+    locationSlug: 'new-cairo',
+    area: 185,
+    durationDays: 70,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'مودرن دافئ', en: 'Warm Modern' },
     coverImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
-    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
     afterImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
     gallery: [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80'
     ],
     summary: {
-      ar: 'تصميم وتنفيذ دوبلكس 265 م² بأسلوب نيوكلاسيك هادئ مع سلم رخام داخلي وتجاليد بانوهات أنيقة.',
-      en: 'Design and execution of a 265 m² duplex in calm neoclassic style with a marble staircase and wall paneling.'
+      ar: 'تشطيب متكامل لشقة سكنية في كومبوند المعادي ڤيو بتصميم مودرن دافئ وإضاءة مخفية وبورسلين فاخر.',
+      en: 'Complete turnkey finishing for an apartment in Maadi View Compound with warm modern styling and concealed lighting.'
     },
     highlights: {
-      ar: ['بانوهات حوائط وإضاءة مخفية', 'تدفئة أرضية في الحمامات الرئيسية', 'تراس خارجي بخشب معالج'],
-      en: ['Architectural wall moldings & cove lighting', 'Heated master bathroom floors', 'Weather-treated wood outdoor terrace']
+      ar: ['تصميم 3D مطابق للتنفيذ', 'أرضيات بورسلين مقاسات كبيرة', 'تسليم كامل في الموعد المحدد'],
+      en: ['100% build-accurate 3D design', 'Large-format porcelain flooring', 'On-time turnkey handover']
     },
-    coords: { x: 25, y: 42 }
+    coords: { x: 52, y: 58 }
   },
   {
-    slug: 'new-capital-tech-office',
-    category: 'commercial',
-    categoryLabel: { ar: 'مقر إداري', en: 'Corporate Office' },
-    title: { ar: 'مقر شركة تقنية — العاصمة الإدارية', en: 'Tech HQ — New Administrative Capital' },
-    location: { ar: 'حي المال والأعمال، العاصمة الإدارية', en: 'CBD, New Administrative Capital' },
+    slug: 'lavista-city-villa',
+    status: 'completed',
+    category: 'villa',
+    categoryLabel: { ar: 'فيلا مستقلة', en: 'Standalone Villa' },
+    title: { ar: 'فيلا في لافيستا سيتي — العاصمة الإدارية', en: 'Villa — La Vista City, New Capital' },
+    location: { ar: 'لافيستا سيتي، العاصمة الإدارية الجديدة', en: 'La Vista City, New Administrative Capital' },
     locationSlug: 'new-capital',
-    area: 310,
-    durationDays: 55,
-    packageName: { ar: 'الباقة الفاخرة', en: 'Signature Luxury' },
-    style: { ar: 'صناعي حديث', en: 'Modern Industrial' },
-    coverImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-    beforeImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+    area: 410,
+    durationDays: 140,
+    packageName: { ar: 'إدارة المشاريع الفاخرة VIP', en: 'VIP Luxury Management' },
+    style: { ar: 'نيوكلاسيك عصري', en: 'Modern Neoclassic' },
+    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
     ],
     summary: {
-      ar: 'تجهيز مقر إداري متكامل يشمل قاعات اجتماعات عازلة للصوت وشبكة بيانات فائقة السرعة.',
-      en: 'Turnkey corporate headquarters featuring acoustic meeting rooms and high-speed structured cabling.'
+      ar: 'تشطيب وتنفيذ فيلا في كمبوند لافيستا سيتي بالعاصمة الإدارية بأنظمة سمارت هوم ورخام طبيعي وتكييف كونسيلد.',
+      en: 'Luxury villa finishing in La Vista City, New Capital featuring smart home automation, natural marble, and concealed HVAC.'
     },
     highlights: {
-      ar: ['قواطيع زجاجية عازلة للصوت', 'توزيع إضاءة مضادة للتوهج للمكاتب', 'منطقة استقبال فخمة بهوية الشركة'],
-      en: ['Acoustic double-glazed partitions', 'Anti-glare linear office lighting', 'Branded luxury reception lounge']
+      ar: ['نظام منزل ذكي متكامل', 'تكييف كونسيلد ومخارج خطية', 'رخام طبيعي مستورد وتجاليد خشب'],
+      en: ['Full smart home automation', 'Concealed ducted HVAC', 'Imported natural marble & wood joinery']
     },
     coords: { x: 85, y: 52 }
   },
   {
-    slug: 'madinaty-family-apartment',
+    slug: 'sodic-east-shorouk-apartment',
+    status: 'completed',
     category: 'apartment',
     categoryLabel: { ar: 'شقة سكنية', en: 'Apartment' },
-    title: { ar: 'شقة عائلية — مدينتي', en: 'Family Apartment — Madinaty' },
-    location: { ar: 'مدينتي، شرق القاهرة', en: 'Madinaty, East Cairo' },
+    title: { ar: 'شقة في سوديك إيست — الشروق', en: 'Apartment — SODIC East, El Shorouk' },
+    location: { ar: 'سوديك إيست، مدينة الشروق', en: 'SODIC East, El Shorouk' },
     locationSlug: 'madinaty',
-    area: 185,
-    durationDays: 68,
-    packageName: { ar: 'الباقة الفاخرة', en: 'Signature Luxury' },
+    area: 175,
+    durationDays: 65,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
     style: { ar: 'مينيمال عصري', en: 'Minimalist' },
     coverImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
     beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
     afterImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تشطيب شقة في سوديك إيست بالشروق باستغلال مثالي للمساحات وألوان فاتحة مريحة وإضاءة معمارية.',
+      en: 'Turnkey apartment finishing in SODIC East, El Shorouk with smart space optimization and architectural lighting.'
+    },
+    highlights: {
+      ar: ['وحدات تخزين مدمجة', 'مطبخ مفتوح عصري', 'ضمان هندسي سنتين'],
+      en: ['Built-in flush storage', 'Modern open kitchen', '2-year engineering warranty']
+    },
+    coords: { x: 78, y: 34 }
+  },
+  {
+    slug: 'hyde-park-fifth-settlement-villa',
+    status: 'completed',
+    category: 'villa',
+    categoryLabel: { ar: 'فيلا مستقلة', en: 'Standalone Villa' },
+    title: { ar: 'فيلا في هايد بارك — التجمع الخامس', en: 'Villa — Hyde Park, Fifth Settlement' },
+    location: { ar: 'هايد بارك، التجمع الخامس', en: 'Hyde Park, Fifth Settlement' },
+    locationSlug: 'new-cairo',
+    area: 440,
+    durationDays: 150,
+    packageName: { ar: 'إدارة المشاريع الفاخرة VIP', en: 'VIP Luxury Management' },
+    style: { ar: 'مودرن فاخر', en: 'Luxury Modern' },
+    coverImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تشطيب متكامل لفيلا في هايد بارك التجمع الخامس يشمل الواجهات واللاندسكيب والديكورات الداخلية.',
+      en: 'Full turnkey finishing for a Hyde Park villa in Fifth Settlement covering facades, landscaping, and bespoke interiors.'
+    },
+    highlights: {
+      ar: ['واجهات حجرية وزجاجية عازلة', 'تصميم وتنفيذ اللاندسكيب', 'إشراف هندسي يومي'],
+      en: ['Insulated stone & glass facades', 'Custom landscape execution', 'Daily engineering supervision']
+    },
+    coords: { x: 68, y: 45 }
+  },
+  {
+    slug: 'mostakbal-city-villa',
+    status: 'completed',
+    category: 'villa',
+    categoryLabel: { ar: 'فيلا', en: 'Villa' },
+    title: { ar: 'فيلا في مستقبل سيتي', en: 'Villa — Mostakbal City' },
+    location: { ar: 'مستقبل سيتي، شرق القاهرة', en: 'Mostakbal City, East Cairo' },
+    locationSlug: 'new-cairo',
+    area: 360,
+    durationDays: 130,
+    packageName: { ar: 'إدارة المشاريع الفاخرة VIP', en: 'VIP Luxury Management' },
+    style: { ar: 'مودرن دافئ', en: 'Warm Modern' },
+    coverImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تنفيذ وتشطيب فيلا سكنية في مستقبل سيتي بأعلى معايير الجودة والالتزام الكامل بالجدول الزمني.',
+      en: 'Turnkey villa execution in Mostakbal City with strict quality control and on-schedule delivery.'
+    },
+    highlights: {
+      ar: ['تأسيس سمارت هوم كامل', 'أرضيات رخام وبورسلين', 'تراس وحديقة خاصة'],
+      en: ['Smart home infrastructure', 'Marble & porcelain flooring', 'Private garden & terrace']
+    },
+    coords: { x: 82, y: 40 }
+  },
+  {
+    slug: 'mostakbal-city-3-duplexes',
+    status: 'completed',
+    category: 'apartment',
+    categoryLabel: { ar: '3 دوبلكس', en: '3 Duplexes' },
+    title: { ar: '3 دوبلكس في مستقبل سيتي', en: '3 Duplexes — Mostakbal City' },
+    location: { ar: 'مستقبل سيتي، شرق القاهرة', en: 'Mostakbal City, East Cairo' },
+    locationSlug: 'new-cairo',
+    area: 280,
+    durationDays: 95,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'نيوكلاسيك عصري', en: 'Modern Neoclassic' },
+    coverImage: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تسليم 3 وحدات دوبلكس متكاملة في مستقبل سيتي بتصميمات متنوعة وتنفيذ سلالم داخلية وتجاليد أنيقة.',
+      en: 'Delivered 3 complete duplex units in Mostakbal City featuring bespoke interior staircases and wall paneling.'
+    },
+    highlights: {
+      ar: ['3 وحدات دوبلكس مكتملة', 'سلالم رخام داخلية', 'فواتير معتمدة بشفافية 100%'],
+      en: ['3 completed duplex units', 'Interior marble staircases', '100% transparent verified invoices']
+    },
+    coords: { x: 80, y: 42 }
+  },
+  {
+    slug: 'mostakbal-city-2-apartments',
+    status: 'completed',
+    category: 'apartment',
+    categoryLabel: { ar: '2 شقة سكنية', en: '2 Apartments' },
+    title: { ar: '2 شقة في مستقبل سيتي', en: '2 Apartments — Mostakbal City' },
+    location: { ar: 'مستقبل سيتي، شرق القاهرة', en: 'Mostakbal City, East Cairo' },
+    locationSlug: 'new-cairo',
+    area: 170,
+    durationDays: 65,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'مودرن عملي', en: 'Practical Modern' },
+    coverImage: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تشطيب شقتين في مستقبل سيتي بتصميمات عملية عصرية وجودة خامات معتمدة.',
+      en: 'Turnkey finishing of 2 apartments in Mostakbal City with modern layouts and certified materials.'
+    },
+    highlights: {
+      ar: ['شقتان مكتملتان على المفتاح', 'إضاءة بروفايل ليد', 'ضمان هندسي سنتين'],
+      en: ['2 turnkey apartments delivered', 'Architectural LED profiles', '2-year engineering warranty']
+    },
+    coords: { x: 83, y: 44 }
+  },
+  {
+    slug: 'hadayek-october-2-apartments',
+    status: 'completed',
+    category: 'apartment',
+    categoryLabel: { ar: '2 شقة سكنية', en: '2 Apartments' },
+    title: { ar: '2 شقة في حدائق أكتوبر', en: '2 Apartments — Hadayek October' },
+    location: { ar: 'حدائق أكتوبر، الجيزة', en: 'Hadayek October, Giza' },
+    locationSlug: '6th-of-october',
+    area: 155,
+    durationDays: 60,
+    packageName: { ar: 'الإشراف الهندسي الدوري 10%', en: 'Periodic Supervision 10%' },
+    style: { ar: 'مودرن دافئ', en: 'Warm Modern' },
+    coverImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80'
     ],
     summary: {
-      ar: 'استغلال ذكي لكل متر في شقة 185 م² مع ألوان فاتحة تمنح اتساعاً وبورسلين لامع.',
-      en: 'Smart space optimization for a 185 m² apartment using airy tones and large-format porcelain.'
+      ar: 'تشطيب شقتين في حدائق أكتوبر بإشراف هندسي كامل وتوفير أفضل أسعار الخامات والمصنعيات.',
+      en: 'Finishing of 2 apartments in Hadayek October with full engineering supervision and optimized material costs.'
     },
     highlights: {
-      ar: ['تعديل معماري لفتح المطبخ على الريسبشن', 'وحدات تخزين مدمجة في الحوائط', 'تسليم خلال 68 يوماً فقط'],
-      en: ['Architectural open-kitchen layout', 'Built-in flush storage cabinetry', 'Handed over in just 68 days']
+      ar: ['شقتان مكتملتان', 'خامات تأسيس معتمدة', 'التزام كامل بالميزانية'],
+      en: ['2 completed apartments', 'Certified MEP rough-ins', 'Strict budget adherence']
     },
-    coords: { x: 78, y: 36 }
+    coords: { x: 26, y: 60 }
   },
   {
-    slug: 'north-coast-chalet',
+    slug: 'shorouk-2-apartments',
+    status: 'completed',
+    category: 'apartment',
+    categoryLabel: { ar: '2 شقة سكنية', en: '2 Apartments' },
+    title: { ar: '2 شقة في الشروق', en: '2 Apartments — El Shorouk' },
+    location: { ar: 'مدينة الشروق، شرق القاهرة', en: 'El Shorouk City, East Cairo' },
+    locationSlug: 'madinaty',
+    area: 165,
+    durationDays: 62,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'مينيمال عصري', en: 'Minimalist' },
+    coverImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تسليم شقتين سكنيتين في مدينة الشروق بتشطيبات فاخرة وتوزيع إضاءة هادئ وأنيق.',
+      en: 'Handover of 2 residential apartments in El Shorouk City with luxury finishes and balanced lighting.'
+    },
+    highlights: {
+      ar: ['شقتان مكتملتان في الشروق', 'دهانات جوتن قابلة للغسيل', 'تسليم في 62 يوماً'],
+      en: ['2 completed apartments in El Shorouk', 'Washable Jotun paints', 'Delivered in 62 days']
+    },
+    coords: { x: 75, y: 31 }
+  },
+  {
+    slug: 'shorouk-1-duplex',
+    status: 'completed',
+    category: 'apartment',
+    categoryLabel: { ar: '1 دوبلكس', en: '1 Duplex' },
+    title: { ar: '1 دوبلكس في الشروق', en: '1 Duplex — El Shorouk' },
+    location: { ar: 'مدينة الشروق، شرق القاهرة', en: 'El Shorouk City, East Cairo' },
+    locationSlug: 'madinaty',
+    area: 250,
+    durationDays: 85,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'نيوكلاسيك', en: 'Neoclassic' },
+    coverImage: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'تشطيب دوبلكس متكامل في مدينة الشروق مع بانوهات حوائط وإضاءة مخفية وحديقة خاصة.',
+      en: 'Complete duplex finishing in El Shorouk City featuring wall moldings, cove lighting, and a private garden.'
+    },
+    highlights: {
+      ar: ['بانوهات حوائط كلاسيكية', 'حديقة خاصة وتراس معالج', 'ضمان هندسي سنتين'],
+      en: ['Classic wall moldings', 'Private garden & treated terrace', '2-year engineering warranty']
+    },
+    coords: { x: 76, y: 36 }
+  },
+  {
+    slug: 'shorouk-ongoing-villa',
+    status: 'ongoing',
     category: 'villa',
-    categoryLabel: { ar: 'شاليه ساحلي', en: 'Coastal Chalet' },
-    title: { ar: 'شاليه بوهيمي — الساحل الشمالي', en: 'Boho Coastal Chalet — North Coast' },
-    location: { ar: 'سيدي عبد الرحمن، الساحل الشمالي', en: 'Sidi Abdelrahman, North Coast' },
-    locationSlug: 'north-coast',
-    area: 160,
-    durationDays: 60,
-    packageName: { ar: 'الباقة الفاخرة', en: 'Signature Luxury' },
-    style: { ar: 'ساحلي بوهيمي', en: 'Coastal Boho' },
+    categoryLabel: { ar: 'فيلا — جاري التنفيذ', en: 'Villa — Ongoing' },
+    title: { ar: 'فيلا في الشروق (مشروع قائم)', en: 'Villa — El Shorouk (Ongoing)' },
+    location: { ar: 'مدينة الشروق، شرق القاهرة', en: 'El Shorouk City, East Cairo' },
+    locationSlug: 'madinaty',
+    area: 390,
+    durationDays: 120,
+    packageName: { ar: 'إدارة المشاريع الفاخرة VIP', en: 'VIP Luxury Management' },
+    style: { ar: 'مودرن معماري', en: 'Architectural Modern' },
+    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: {
+      ar: 'مشروع قائم حالياً: تشطيب فيلا في مدينة الشروق بمراحل التأسيس والجبسون بورد تحت إشراف هندسي يومي.',
+      en: 'Currently in progress: luxury villa finishing in El Shorouk undergoing MEP and ceiling execution with daily supervision.'
+    },
+    highlights: {
+      ar: ['مشروع قائم حالياً', 'إشراف هندسي يومي بالموقع', 'تأسيس تكييف كونسيلد وسمارت هوم'],
+      en: ['Currently in progress', 'Daily on-site engineering supervision', 'Concealed HVAC & smart home rough-in']
+    },
+    coords: { x: 74, y: 28 }
+  },
+  {
+    slug: 'mokattam-ongoing-apartment',
+    status: 'ongoing',
+    category: 'apartment',
+    categoryLabel: { ar: 'شقة — جاري التنفيذ', en: 'Apartment — Ongoing' },
+    title: { ar: 'شقة في المقطم (مشروع قائم)', en: 'Apartment — Mokattam (Ongoing)' },
+    location: { ar: 'الهضبة العليا، المقطم', en: 'Upper Plateau, Mokattam' },
+    locationSlug: 'new-cairo',
+    area: 180,
+    durationDays: 70,
+    packageName: { ar: 'الإشراف والتنفيذ الكامل 15%', en: 'Full Supervision 15%' },
+    style: { ar: 'مودرن دافئ', en: 'Warm Modern' },
     coverImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
     beforeImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80',
     afterImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
     gallery: [
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80'
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80'
     ],
     summary: {
-      ar: 'تشطيب مقاوم للرطوبة والأملاح الساحلية بتفاصيل خشبية دافئة وألوان طبيعية.',
-      en: 'Humidity- and salt-resistant coastal finishing with warm wood accents and organic textures.'
+      ar: 'مشروع قائم حالياً: تشطيب متكامل لشقة في المقطم بدءاً من التأسيس والتصميم ثلاثي الأبعاد.',
+      en: 'Currently in progress: complete apartment finishing in Mokattam from MEP rough-in and 3D design.'
     },
     highlights: {
-      ar: ['دهانات وأخشاب مقاومة للرطوبة العالية', 'قطاعات ألوميتال عازلة للأتربة', 'تراس مطل على اللاجون'],
-      en: ['Marine-grade humidity-resistant finishes', 'Dust-proof thermal aluminum frames', 'Lagoon-facing outdoor lounge']
+      ar: ['مشروع قائم حالياً', 'تصميم 3D معتمد', 'متابعة أسبوعية مصورة للعميل'],
+      en: ['Currently in progress', 'Approved 3D design', 'Weekly photo progress reports']
     },
-    coords: { x: 15, y: 18 }
-  },
-  {
-    slug: 'october-medical-clinic',
-    category: 'commercial',
-    categoryLabel: { ar: 'عيادة طبية', en: 'Medical Clinic' },
-    title: { ar: 'مركز طبي متخصص — 6 أكتوبر', en: 'Medical Center — 6th of October' },
-    location: { ar: 'محور 26 يوليو، 6 أكتوبر', en: '26th of July Axis, 6th of October' },
-    locationSlug: '6th-of-october',
-    area: 210,
-    durationDays: 50,
-    packageName: { ar: 'الباقة الاقتصادية', en: 'Essential Package' },
-    style: { ar: 'كلينيكال عصري', en: 'Modern Clinical' },
-    coverImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
-    beforeImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80'
-    ],
-    summary: {
-      ar: 'تنفيذ عيادات طبية بأرضيات مضادة للبكتيريا ودهانات سهلة التعقيم مطابق لاشتراطات وزارة الصحة.',
-      en: 'Medical clinic fit-out with antibacterial flooring and washable hygiene-grade coatings.'
-    },
-    highlights: {
-      ar: ['أرضيات فينيل طبي مضاد للبكتيريا', 'تأسيس شبكة غازات طبية وتكييف معقم', 'منطقة انتظار مريحة للمرضى'],
-      en: ['Antibacterial medical vinyl flooring', 'Medical utility & HVAC infrastructure', 'Calming patient reception zone']
-    },
-    coords: { x: 30, y: 58 }
+    coords: { x: 56, y: 50 }
   }
 ]
 

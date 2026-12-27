@@ -57,13 +57,13 @@
         <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/15 max-w-xl">
           <div>
             <div class="text-2xl sm:text-4xl font-black text-brand-orange">
-              <StatCounter :target="180" suffix="+" />
+              <StatCounter :target="25" />
             </div>
             <div class="text-xs sm:text-sm text-slate-300 mt-1">{{ $t('hero.stats.projects') }}</div>
           </div>
           <div>
             <div class="text-2xl sm:text-4xl font-black text-white">
-              <StatCounter :target="10" />
+              <StatCounter :target="2" />
             </div>
             <div class="text-xs sm:text-sm text-slate-300 mt-1">{{ $t('hero.stats.warranty') }}</div>
           </div>
